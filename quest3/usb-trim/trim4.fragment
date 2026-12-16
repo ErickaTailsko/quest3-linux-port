@@ -1,0 +1,5 @@
+# Separate offline size-optimization candidate; no subsystem or protection cuts.
+# Kbuild maps this choice to -Os instead of -O2. Performance may change.
+# Preserve CFI, SCS, Full LTO, MODVERSIONS, PAC/BTI, diagnostics and USB roots.
+# CONFIG_CC_OPTIMIZE_FOR_PERFORMANCE is not set
+CONFIG_CC_OPTIMIZE_FOR_SIZE=y

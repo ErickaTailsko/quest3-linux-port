@@ -1,0 +1,34 @@
+{
+  "status": "completed",
+  "known_completions": 22,
+  "verified_remote_frames": 21,
+  "boot_checkpoints_equal": true,
+  "guard_consumed": true,
+  "module_sha256": "4a15551a8445e910e1ae6c5776603854e7d1604028d8e8c4aa119774bc1ad579",
+  "geometry_mib": [
+    24,
+    2,
+    2
+  ],
+  "review_pages": 7168,
+  "report": {
+    "outcome": "pair-observed",
+    "identity": true,
+    "error": 0,
+    "metadata_ok": true,
+    "phase": 4,
+    "peak": 3,
+    "held": 0,
+    "pinned": false,
+    "elapsed_ns": 11318126,
+    "cleanup_safe": true,
+    "writable_proven": false,
+    "dma_safety_proven": false,
+    "boot_ready": false
+  },
+  "module_absence_confirmed": true,
+  "temporary_cleanup_confirmed": true,
+  "destination_retained": false,
+  "payload_staged": false,
+  "boot_on_quest": false
+}

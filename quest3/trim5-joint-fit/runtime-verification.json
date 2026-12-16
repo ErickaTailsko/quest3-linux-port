@@ -1,0 +1,28 @@
+{
+  "status": "completed",
+  "known_completions": 22,
+  "verified_remote_frames": 21,
+  "geometry_mib": [
+    24,
+    2,
+    2
+  ],
+  "report": {
+    "outcome": "pair-observed",
+    "identity": true,
+    "error": 0,
+    "fit": true,
+    "phase": 4,
+    "peak": 3,
+    "held": 0,
+    "pinned": false,
+    "elapsed_ns": 25488804,
+    "cleanup_safe": true,
+    "boot_ready": false
+  },
+  "module_absence_confirmed": true,
+  "temporary_cleanup_this_attempt": true,
+  "prior_upload_cleanup_verified": false,
+  "payload_staged": false,
+  "boot_on_quest": false
+}

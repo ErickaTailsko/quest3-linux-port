@@ -20,6 +20,16 @@ python3 quest3/layout-review/test-cache-publication-plan.py
 python3 quest3/layout-review/test-staging-binding-review.py
 python3 quest3/layout-review/test-cache-leaf-static-review.py
 python3 quest3/layout-review/test-cache-leaf-import-review.py
+python3 quest3/layout-review/test-cache-effect-envelope.py
+python3 quest3/layout-review/test-cache-page-envelope.py
+python3 quest3/layout-review/test-staging-page-binding.py
+python3 quest3/layout-review/test-mapping-projection-review.py
+python3 quest3/layout-review/test-staging-mapping-binding.py
+python3 quest3/layout-review/test-mapping-temporal-review.py
+python3 quest3/layout-review/test-staging-temporal-binding.py
+python3 quest3/layout-review/test-dependency-retention-review.py
+python3 quest3/layout-review/test-dependency-lifetime-review.py
+python3 quest3/layout-review/test-staging-dependency-binding.py
 ```
 
 Tests deliberately use fictitious 64 GiB addresses/RAM, NOT proposed Quest bases.

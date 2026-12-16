@@ -1,6 +1,462 @@
 # Estado consolidado
 
+**Quest 3 — retenção temporária confirmada:** ambas as comparações SHA-256
+passaram com pausa de 102,75 ms. DminLine sanitizado de 64 bytes nas duas
+amostras. Destinos zerados e devolvidos, módulo removido. Sem publicação de
+cache ou handoff. [Resultado](../quest3/trim5-retain-trial/README.md).
+
+**Retenção temporária preparada em host.** Duas comparações SHA-256 e
+amostras informativas da geometria de cache. A publicação até PoC e a
+retenção durante a transição seguem pendentes. [Escopo e limites](../quest3/trim5-retain-trial/README.md).
+
+**Quest 3 — staging real confirmado.** A Image trim5, o initramfs e o
+DT ajustado passaram na releitura SHA-256. As 6.237 páginas foram zeradas
+e verificadas, os blocos devolvidos e o módulo removido. Sem handoff.
+[Resultado e limites](../quest3/trim5-stage-trial/README.md).
+
+**Ensaio de staging preparado:** o módulo privado incorpora os três arquivos,
+com 38 símbolos versionados conferidos. Cópia, SHA-256 e zeragem testados
+em memória local antes do ensaio acima. [Detalhes](../quest3/trim5-stage-trial/README.md).
+
+**Quest 3 — padrão sintético confirmado:** escrita, comparação, zeragem
+e releitura dos zeros em 6.237 páginas. Três blocos devolvidos e módulo
+removido. Carregamento dos arquivos reais ainda pendente.
+[Resultado](../quest3/trim5-pattern-trial/README.md).
+
+**Ensaio de escrita sintética preparado:** 117 grupos host aprovados e 36
+símbolos versionados conferidos. A inspeção de metadados anterior passou
+no Quest; o resultado posterior da escrita está acima.
+[Escopo](../quest3/trim5-pattern-trial/README.md).
+
+**16/12 — Quest 3: inspeção de metadados concluída.** 7.168 páginas dos
+28 MiB passaram nas verificações; três blocos devolvidos, módulo removido
+e limpeza confirmada. Permissões de escrita, exclusão de DMA e carregamento
+real ainda pendentes. [Resultado](../quest3/trim5-map-trial/README.md).
+
+**16/12 — Verificação em páginas:** 6.237 páginas conferidas no host com
+fontes seladas. Ensaio de metadados para as 7.168 páginas alocadas preparado,
+sem operação no Quest. [Verificação](../quest3/trim5-stream/README.md) e
+[escopo do módulo](../quest3/trim5-map-trial/README.md).
+
+**16/12 — Cópia e releitura locais:** 25.546.752 bytes verificados com os
+três arquivos reais e concessões simuladas. Nenhuma escrita no Quest.
+[Resultados e requisitos para o alvo](../quest3/trim5-staging/README.md).
+
+**16/12 — Coexistência confirmada no Quest:** o ensaio 03 obteve
+24 + 2 + 2 MiB, validou a geometria e devolveu os três blocos. 22 etapas
+confirmadas. Sem payload ou destino retido. [Registro](../quest3/trim5-joint-fit/README.md).
+
+**16/12 — Ensaio conjunto 01 interrompido na transferência.** Nove etapas
+confirmadas; `upload-once` terminou com `unknown-transport`, sem saída ou
+confirmação remota. Nenhum comando de inserção enviado. O diretório temporário
+foi criado; o estado do arquivo é desconhecido. Guard consumido. Operações
+no Quest suspensas, inclusive leituras e limpeza. Evidência local:
+`private-diagnostics/trim5-joint-live-01/`.
+
+**16/12 — Ensaio conjunto preparado:** 24+2+2 MiB, 32 versões conferidas,
+112 grupos host aprovados. Coexistência no aparelho ainda pendente.
+[Escopo](../quest3/trim5-joint-fit/README.md).
+
+**16/12 — Quest 3: concessão de 24 MiB confirmada.** A faixa contígua e
+alinhada comportou a geometria do trim5 e foi devolvida imediatamente.
+Módulo removido e temporários limpos. Próximo passo: retenção conjunta dos
+destinos. [Resultado no aparelho](reports/2026-12-16-trim5fit-result.md).
+
+**16/12 — Ensaio de 24 MiB preparado offline:** 109 grupos host aprovados.
+Módulo stock separado e runner vinculado ao DT 05. Sem operação no aparelho
+na preparação; o resultado posterior está acima.
+[Escopo e validação](../quest3/cma-trim5fit/README.md).
+
+**16/12 — Trim5 validado em QEMU:** tamanho efetivo de 23,125 MiB, pedido
+de 24 MiB. Boot até BusyBox com initramfs original e de diagnóstico. Capacidade
+física verificada posteriormente em ensaio separado. 106 grupos host aprovados nessa etapa.
+[Resultado e limites](reports/2026-12-16-trim5-sizing.md).
+
+**16/12 — Boot ARM64 virtual confirmado:** Image trim4 e initramfs originais
+chegaram ao BusyBox em QEMU. A variante de diagnóstico registrou a recusa
+esperada por falta do DWC3 do Quest no DT virtual. O boot no Quest e o ECM
+continuam pendentes. [Evidência de sistema](reports/2026-12-16-trim4-qemu.md).
+
 ## Conclusão
+
+**Atualização de 2026-12-16:** ADB visível, consulta de heaps interrompida
+com status 127 em `su`, sem frame. Após reconexão, a leitura 02 confirmou
+root/config/release mas parou em outro boot com DT divergente. O DT anterior
+e as fontes não mostram um heap independente aprovado para a Image.
+[Verificação de DMA heaps](reports/2026-12-16-heap-interface-review.md).
+
+Captura 05 e consulta 03 concluídas no novo boot. Dos 12 nomes observados,
+nenhum demonstrou uma rota para 28 MiB físicos contíguos de uso geral.
+[Inventário verificado](reports/2026-12-16-heap-inventory-result.md).
+
+Última suíte (15/12): 105 grupos host aprovados, zero falhas/ignorados.
+Notificadores não cobrem toda a mudança de zona. Nas duas capturas históricas,
+ZONE_MOVABLE estava vazia; os totais das demais zonas não decidem adjacência.
+[Verificação offline A01/A02](reports/2026-12-15-contig-range-history.md).
+B0 PENDING; progresso ~40% subjetivo (35–45%), não prontidão ou prazo de boot.
+Consolidação de L01–L14, M01–M10, CB01–CB10 e LV01–LV08 distingue evidência
+documental/host, candidato offline futuro e recursos/execução reais.
+No cenário completo: contexto REJECT, lifetime declarado PENDING, global REJECT.
+Isso não prova mappings destruídos ou boot impossível. Ensaio real curto de
+2 MiB CMA adquirido/devolvido passou; sem destinos de payload retidos, staging
+operacional, publicação física de cache ou boot alternativo demonstrado.
+Ensaio posterior separado de 31,25 MiB retornou NULL; unload e cleanup confirmados.
+Trim4 offline reduziu Image para 26,75 MiB (pedido arredondado 28 MiB), sem
+cortes adicionais além da otimização -O2→-Os. Ensaio autorizado de 28 MiB
+posteriormente executado: NULL, sem posse residual; unload e cleanup confirmados.
+Não há capacidade suficiente para Image demonstrada.
+O intento diagnóstico 05 posteriormente capturou recusa antes de ACR: a sequência
+completa mais a revisão dos retornos na fonte identifica busca sem janela livre
+no bitmap para 28 MiB/align=9. Titular e causas dos intentos do boot antigo seguem
+desconhecidos; é inferência fonte-específica, não leitura do bitmap ou prova
+integral de equivalência binária stock.
+
+Criar fontes/build de candidato requer escopo separado e revisado; qualquer
+operação no Quest requer nova autorização específica. Controlador desarmado,
+loader preservado, sem commit/push posterior à publicação inicial.
+[Matriz de evidências e gates](reports/2026-11-27-evidence-gate-consolidation.md).
+
+Revisão offline após buddy 02: ACR exige envelope de isolamento de 4 MiB;
+28 MiB começando em offset 2 MiB afetariam envelope de 32 MiB. As APIs stock
+de read-lock do hotplug não estão exportadas, e observar MOVABLE não fecha a
+transição para isolamento/undo. Cinco gates explícitos antes de um novo caller;
+sem seleção de PFNs, implementação de allocator/runner ou comandos no Quest.
+Verificador offline novo, fontes/config/exports vinculados e 104 grupos host
+aprovados; isso não testa concorrência real ou aquisição no aparelho.
+[Revisão ACR de lifetime/admissão](reports/2026-12-14-contig-range-admission-review.md).
+
+Pacote documental B0 explicita decisões pendentes de interface, semântica,
+envelope, janela e retenção. Leitura do macro privado confirma primeira DC sem
+teste prévio de comprimento zero; não é implementação equivalente ao contrato
+zero do leaf, nem alegação de bug do kernel. Operação/ABI não selecionadas,
+B0 PENDING e 79 grupos mantidos, sem novo modelo/candidato/build/Quest/push.
+[Pauta de decisão B0](reports/2026-11-27-b0-design-decision-packet.md).
+
+Texto oficial Arm CTR/CVAC/CIVAC/DSB obtido pelo serviço público, versão
+2026-09, sem credenciais/JavaScript. Supera parcialmente a limitação histórica
+de acesso: CWG documenta máximo de efeitos de clean/invalidate e fallback zero
+de 2 KiB. Isso não valida G/S do Quest nem o envelope alinhado; falta confrontar
+agregação sanitizada e aplicabilidade de contexto/features/erratas. B0 PENDING,
+sem nova ABI/operação/modelo/candidato/build/Quest/push; 79 grupos mantidos.
+[Revisão normativa Arm e protocolo Linux](reports/2026-11-27-arm-cache-normative-review.md).
+
+Revisão local CWG: FTR_HIGHER_OR_ZERO_SAFE conserva o máximo do limite de
+tamanho para entradas válidas incorporadas, tratando zero como maior.
+Essa conclusão condicional não valida encodings reservados, estabilidade ou
+envelope alinhado G. Fallback local CWG zero→ARCH_DMA_MINALIGN=128 é caminho
+distinto, não prova genérica de G. Sem patch/modelo/ABI/candidato/build/Quest
+ou push; B0 PENDING e 79 grupos mantidos.
+[CWG sanitizado e limite superior](reports/2026-11-27-cwg-sanitised-upper-bound-review.md).
+
+Coleta básica ADB especificamente autorizada e concluída, sem elevação de
+privilégios, scripts enviados, escrita solicitada, módulos ou aquisição de RAM.
+Comparação posterior confirma kernel/compatibles e 271 nomes de módulos iguais
+às capturas anteriores; DT completo/config/iomem/zoneinfo já existem para revisão
+offline. Sessão atual shell, iomem mascarado; CmaFree global 528 KiB não prova
+disponibilidade de pool nem impossibilidade de alocar após migração/reclaim.
+Sem novas consultas após pedido de priorizar arquivos existentes. Próximo marco
+funcional a preparar é ensaio delimitado de aquisição/liberação, não autorizado
+por essa coleta. Sem alteração de código/modelo/candidato/build/commit/push.
+[Capturas existentes e baseline atual](reports/2026-11-27-existing-captures-and-adb-baseline.md).
+
+Preparado plano concreto de ensaio CMA pequeno: 2 MiB/512 páginas, alinhamento
+ordem 9, uma chamada externa ao allocator e release imediato, sem payload ou
+handoff. Revisão confirma retries internos mesmo com NORETRY e ausência de
+prazo duro; falha de release exige estado core retido e bloqueio de unload,
+não cleanup cego. Próxima unidade proposta é fonte separada/testes host, com
+build e execução em escopos posteriores. Sem nova ADB/código/build/modelo/push.
+[Plano do ensaio CMA pequeno](reports/2026-11-27-cma-small-allocation-experiment-plan.md).
+
+Fonte separado do ensaio CMA pequeno implementado em `quest3/cma-small-allocation/`,
+mediante autorização para fonte/testes host: pedido fixo 2 MiB, uma chamada externa,
+release imediato, estado core/self-reference em falha e relatório imutável.
+Corpos C efetivos compilados contra mocks com UBSan; suíte 80 grupos, sem
+falhas/skips. Sem build ARM64/Kbuild, aquisição real, ADB, carga ou push.
+Próximo incremento proposto: revisão/build stock offline em escopo próprio,
+sem autorização implícita para implantação.
+[Implementação e regressões do ensaio](reports/2026-11-27-cma-small-allocation-source-host.md).
+
+Build ARM64 isolado do ensaio 2 MiB concluído (290.808 bytes), sem warnings;
+29 imports/CRCs stock conferidos. Inspeção ligada ao ELF confirma call sites
+únicos CMA/refcount, handles core, ramo de release false sem unpin, marcadores
+PAC/SCS e BTI nos landing pads CFI. Verificador e negativos novos; 81 grupos.
+2.336 arquivos da preparação original preservados, sem mudança no diff tracked
+do kernel. Sem ADB, transferência/carga ou RAM adquirida. Próxima etapa no
+aparelho exige consentimento específico e runner revisado; controlador continua
+desarmado. B0 do leaf PENDING; sem commit/push.
+[Build e inspeção ARM64 do ensaio](reports/2026-11-27-cma-small-allocation-arm64-build.md).
+
+Runner separado do ensaio 2 MiB implementado e testado com ADB fake: parser,
+âncoras, transferência exata, inserção única, cleanup condicionado e freeze
+após qualquer erro. O preflight real autorizado parou na enumeração ADB vazia:
+zero comandos root, transferências, cargas ou alocações. Intento/guard anteriores
+mantidos sem replay e sem novas consultas após a parada. É necessário reconectar
+e autorizar o Quest para revisar novo intento. Suíte 82 grupos, zero falhas/skips;
+sem alteração do .ko, reset, flash, handoff ou push.
+[Runner e preflight sem dispositivo](reports/2026-11-30-cma-small-runner-preflight.md).
+
+Segundo preflight, em intento novo após confirmação de continuidade: aparelho
+acessível, root existente confirmado, release/config stock correspondem.
+DT raw atual tem hash divergente; runner parou antes de mkdir/transferência/
+insmod, sem comandos posteriores. Busca em 18 DTBs locais não encontrou o hash.
+Próximo dado necessário é captura limitada do DT para comparação, não nova
+coleta genérica/config ou relaxamento do guard. Zero alocações/cargas reais,
+82 grupos mantidos; intentos 01/02 preservados, sem reset/rebuild/push.
+[Preflight e divergência de DT](reports/2026-11-30-cma-small-preflight-dtb-mismatch.md).
+
+DT atual capturado sob autorização read-only (698.964 bytes), boot igual nos
+checkpoints. Comparação completa localiza 30 bytes diferentes só nos capids
+TX/RX e unit-address do nó RPC RM; demais 4.365 nós/propriedades, RAM/CMA,
+memreserve e header coincidem. Fonte gh_msgq confirma leitura de reg como capid,
+não PA/tamanho; não prova estado equivalente do hipervisor/DMA. Novo hash bruto
+exato fixado no runner, sem normalização; hash antigo continua recusado.
+82 grupos mantidos, nenhum .ko modificado ou carregado; intentos 01/02
+preservados. Captura não autorizou nova carga. Sem reset/flash/commit/push.
+[Comparação do DT e nova âncora exata](reports/2026-11-30-dtb-anchor-comparison.md).
+
+**Marco real do intento 03:** módulo stock exato carregado uma vez, identidade
+default-CMA observada, 512 páginas/2 MiB adquiridas e devolvidas com release true,
+held/pinned finais falsos. Unload, ausência e remoção de arquivo/diretório
+confirmados; 22 passos conhecidos, mesmo boot nos checkpoints. Sem payload,
+cache, shutdown ou handoff, nem novos comandos após o encerramento.
+Pedido grande ainda não testado. Análise do Image confirma alternativa
+page-rounded de 8.000 páginas/31,25 MiB com base 2 MiB, em vez do arredondamento
+32 MiB do perfil vigente; não adotada. Ensaio maior exige escopo/artefato próprios.
+82 grupos mantidos; controlador antigo desarmado; sem commit/push.
+[Resultado real de aquisição/liberação](reports/2026-11-30-cma-small-live-result.md).
+
+**Ensaio de tamanho do Image:** autorização específica, fonte/artefato/runner
+separados, 8.000 páginas/31,25 MiB e align=9. Build zero/sem warnings, 29 CRCs
+stock e proteções mantidos. Intento único executado: identidade CMA true,
+alloc retornou NULL em 951.355 ns; acquired/held/pinned falsos, zero release calls.
+Unload e cleanup confirmados, 22 passos conhecidos, sem retry ou comandos
+posteriores no aparelho. Quatro novos grupos host, total 86 aprovados.
+Geometria mostra único início possível no pool nominal para esse pedido;
+768 KiB de cauda não permitem deslocamento de 2 MiB. Causa interna de NULL
+não observada. Layout vigente inalterado; próximos estudos de redução offline,
+sem nova carga, payload, shutdown, reset, flash, commit ou push.
+[Resultado do ensaio de 31,25 MiB](reports/2026-11-30-cma-imagefit-result.md).
+
+**Trim4 offline em preparação/build:** delta normalizado exato de otimização
+-O2→-Os, sem cortes de recursos/proteções. Saída separada; primeira invocação
+interrompida pelo timeout local de 120 s, registro fechado; continuação host com
+log novo e limite adequado. Sem redução de image_size medida ainda.
+Verificador estrito/negativos novos; 87 grupos aprovados. DT USB2 privado gerado
+da captura atual com sete mudanças já revisadas, demais valores preservados;
+initramfs/BusyBox estático e smoke QEMU userspace rechecados.
+Sem operação adicional no Quest ou mudança de escopo CMA, sem commit/push.
+[Preparação trim4 e limites](reports/2026-11-30-usb-trim4-preparation.md).
+
+**Resultado trim4:** continuação do build terminou com retorno zero; verificação
+estrita aprovada. image_size 28.049.408 bytes/26,75 MiB, queda de 4,5 MiB; arquivo
+26.444.288 bytes. Perfil vigente pediria 28 MiB em vez de 32 MiB. Config mudou
+somente a otimização, proteções/recursos mantidos. Checker corrigido para duas
+flags exatas do modo CFI Kbuild já presentes em trim3; não houve remoção de CFI.
+Três posições relativas em pool hipoteticamente vazio não provam capacidade.
+87 grupos, sem falhas/skips; nenhum comando novo no Quest, commit ou push.
+[Resultado medido trim4](reports/2026-11-30-usb-trim4-result.md).
+
+**Intento único de 28 MiB:** artefato stock separado e 29 CRCs/proteções
+conferidos, 90 grupos host. Uma inserção e uma chamada externa de 7.168 páginas,
+align=9; identidade true, NULL em 300.885 ns; zero release calls, held/pinned
+falsos. Unload/ausência e cleanup confirmados, 22 completions conhecidos.
+Sem retry ou comandos posteriores no aparelho. Capacidade para Image não
+demonstrada. Revisão local do config: CMA_SYSFS/DEBUG_FS/CMA_DEBUG desabilitados;
+não assumir telemetria por esses endpoints nem repetir tamanhos às cegas.
+Sem payload/cache/shutdown/handoff/commit/push.
+[Resultado do ensaio de 28 MiB](reports/2026-11-30-cma-trim4fit-result.md).
+
+**Revisão dos dois NULL:** confirmação local de mesmo boot/config/DT nos três
+ensaios e código grande igual salvo nomes/tamanhos/comentários. Na fonte,
+NORETRY seleciona MIGRATE_ASYNC e reduz retries de migração: NULL não mede
+capacidade máxima com migração síncrona. Ocupação bitmap versus falha ACR não
+distinguíveis retrospectivamente, errno interno não capturado. Três posições
+de 28 MiB compartilham 24 MiB centrais. APIs públicas de tracepoint existem
+no symvers, mas observador/contexto/CFI/lifetime e escopo permanecem não revistos.
+Nenhum comando Quest, alteração de flags ou nova alocação; 90 grupos mantidos.
+[Análise de causa e lacuna de telemetria](reports/2026-11-30-cma-null-cause-review.md).
+
+**Preparação do diagnóstico por tracepoints:** enumeração/registro públicos,
+prototypes com data e APIs SRCU/RCU conferidos no symvers/fonte. Exceção CFI já
+existente do iterator não é enforcement do callback nem licença para __nocfi
+novo. Contexto sem preempção proíbe trabalho bloqueante; filtro task/gate e
+detach+drain são obrigações. Classificador e lifetime apenas host implementados:
+contadores zero não provam bitmap cheio; falhas anteriores não impedem sucesso
+posterior. 91 grupos, sem módulo/registro/alocação ou comando Quest.
+[Revisão do diagnóstico e próximos gates](reports/2026-11-30-cma-trace-diagnostic-review.md).
+
+**Diagnóstico instrumentado implementado/build stock:** q3_cma_diag, 323.232
+bytes, 35 CRCs/proteções conferidos, callbacks core com filtro task/gate e
+detach+SRCU/RCU. 94 grupos, incluindo C efetivo/UBSan, runner fake e negativos ELF.
+Tentativa única autorizada parou na enumeração local: Quest **offline**.
+Zero root, transferência, carga, registro de callback ou alocação; sem nova
+chamada ADB após parada. Causa exata ainda desconhecida. Intento/guard preservados;
+necessário restabelecer conexão e revisar novo intento. Sem commit/push.
+[Build diagnóstico e bloqueio ADB](reports/2026-11-30-cma-diagnostic-offline-preflight.md).
+
+**Reconexão, diagnóstico intento 02:** enumeração confirma aparelho pronto;
+su -c id excedeu 15 s, completion remoto desconhecido. Fluxo congelado sem
+qualquer comando ADB posterior. Zero transferência/inserção/alocação solicitadas;
+boot/config/DT nem chegaram a ser consultados. Não interpretar timeout como
+cancelamento/ausência de root. Journals/guards 01/02 preservados; intervenção
+do usuário no headset necessária, sem polling/retry/cleanup. Causa NULL ainda
+desconhecida; 94 grupos mantidos; sem commit/push.
+[Parada por timeout na confirmação root](reports/2026-11-30-cma-diagnostic-root-timeout.md).
+
+**Diagnóstico intento 03, por pedido explícito “tente novamente”:** novo
+guard/journal, mesmo artefato revisado. Enumeração passou; su -c id repetiu
+timeout de 15 s, completion desconhecido. Nenhuma chamada ADB posterior,
+transferência/carga/alocação solicitada. Intentos 01/02 intactos, anterior
+unknown não reclassificado. Necessária intervenção na etapa root; não repetir
+automaticamente. 94 grupos mantidos, causa NULL ainda desconhecida.
+
+**Diagnóstico intento 04, expressamente solicitado:** root confirmado,
+kernel/config correspondentes. Boot mudou desde os ensaios CMA; FDT bruto
+agora diverge da âncora exata. Seis passos conhecidos, zero mkdir/transferência/
+carga/alocação solicitados; nenhum comando após parada. Busca local em 21 DTBs
+sem match. Não assumir capabilities como única mudança; próxima necessidade é
+captura read-only limitada com boot checkpoints, em escopo próprio.
+94 grupos mantidos, runner/hash inalterados, sem commit/push.
+[Novo boot e divergência de DT](reports/2026-11-30-cma-diagnostic-new-boot-dtb.md).
+
+**Captura DT do novo boot autorizada/concluída:** 698.964 bytes, boot estável
+nos checkpoints, SHA coincide com preflight 04. Comparação completa encontra
+31 bytes diferentes só em reg/capids TX/RX e unit-address do nó RPC RM;
+demais 4.365 nós/propriedades, RAM/CMA, header e reservas idênticos. Dtc local
+aceitou ambos, 189 warnings cada (categorias iguais), não warning-free.
+Somente captura/análise, sem módulo/alocação; runner mantém hash anterior
+até revisão/novo escopo. Nenhum comando depois da captura; 94 grupos mantidos,
+sem commit/push. Causa NULL antiga continua não observada.
+[Comparação do DT do novo boot](reports/2026-11-30-dtb-second-boot-comparison.md).
+
+**Diagnóstico real, intento 05:** novo hash DT bruto exato fixado só no runner
+diagnóstico após consentimento; mesmo .ko revisado. Uma inserção/chamada de
+28 MiB, NULL em 58.072 ns. Trace start/finish/info, bad=0, nenhum busy ou erro
+de isolamento/migração/teste. Revisão dos retornos ACR na fonte elimina falhas
+de migração para esta tupla e identifica recusa na busca do bitmap antes de ACR.
+Sem atribuir consumidor, conteúdo do bitmap ou causa retrospectiva no boot antigo.
+Callbacks removidos e SRCU/RCU drenados, unload/ausência e cleanup confirmados;
+22 completions conhecidos. Teste do corpo C do allocator com mocks/UBSan e
+contraexemplo explícito adicionado; total 95 grupos. Sem mais comandos Quest,
+retry, payload, shutdown, flash, handoff, commit ou push.
+[Resultado instrumentado e inferência causal](reports/2026-12-04-cma-diagnostic-bitmap-result.md).
+
+**Mapa offline de consumidores:** oito heaps CMA Qualcomm do DT usam pools
+dedicados, nenhum linux,cma; backend qcom,iommu-dma tem único vínculo explícito
+ao default, com pool atômico fonte 256 KiB. Pools DMA genéricos e dois buffers
+minidump de 256 KiB também podem consumir o default. Pstore-only ignora região
+com retorno não negativo na fonte, portanto não prova ausência de retenção CMA.
+Nenhuma dessas reservas foi medida/atribuída ao boot atual. Extração sanitizada
+e negativos novos; 96 grupos, zero falhas/skips. Próxima observação proposta
+é vínculo sysfs limitado de dois drivers, não alocação ou varredura ampla de fds.
+Sem comandos Quest, alterações de proteções/Image ou commit/push.
+[Consumidores candidatos e lacuna de observação](reports/2026-12-04-default-cma-consumers-review.md).
+
+**Coleta de vínculos 01:** autorização read-only limitada, enumeração e boot ID
+concluídos. Boot difere do ensaio diagnóstico 05; guard de correlação abortou
+antes dos vínculos. Nenhum comando posterior, módulo, alocação ou escrita.
+Não há confirmação runtime dos consumidores. Possível próximo escopo:
+observação do boot atual com checkpoints próprios estáveis, sem atribuí-la às
+reservas do boot antigo. Intento encerrado/guard preservado; 96 grupos mantidos.
+[Parada na mudança de boot](reports/2026-12-04-consumer-bindings-boot-change.md).
+
+**Vínculos atuais, coleta 02 autorizada:** 430 bytes, quatro completions
+conhecidos e boot estável nos checkpoints. qcom_dma_iommu e qcom-minidump
+presentes, cada um com um device vinculado. Sem módulo, alocação, escrita ou
+comando posterior. Não equivale a reserva CMA medida; release/config/DT
+desse boot não foram consultados. Próxima lacuna é confirmar perfil atual
+antes de ligar os vínculos ao pool anteriormente revisado.
+96 grupos mantidos, coleta 01 intacta, sem commit/push.
+[Observação dos vínculos atuais](reports/2026-12-04-consumer-bindings-current-result.md).
+
+**Perfil atual, confirmação 01 autorizada:** 355 bytes, quatro completions
+conhecidos, mesmo boot dos vínculos 02 e checkpoints estáveis. Release e hash
+config.gz coincidem; hash bruto DT limitado diverge da âncora exata revisada.
+Não presumir diferença apenas em capabilities nem equivalência de wiring CMA.
+Sem mudança de âncora, módulo/alocação/escrita ou comandos posteriores.
+Comparação privada do DT atual é próximo escopo possível, ainda não executado.
+96 grupos mantidos, sem commit/push.
+[Resultado de perfil atual](reports/2026-12-04-consumer-profile-current-result.md).
+
+**DT atual e objetivo BusyBox:** captura privada autorizada de 698.964 bytes,
+mesmo boot e hash da confirmação anterior. Comparação exata local: somente
+capids RPC e unit-address, 31 bytes; demais 4.365 nós, RAM/CMA, reservas e
+wiring idênticos. dtc/roundtrip concordam. Novo DT USB2 privado gerado offline
+com sete mudanças; BusyBox estático/initramfs revalidados em cópia e QEMU user.
+96 grupos reexecutados, zero falhas/skips. Não é boot BusyBox no Quest:
+destino Image 28 MiB não concedido e handoff/cache/lifetime/quiescência seguem
+pendentes. Sem reancorar módulo, comandos posteriores, alocação ou shutdown.
+Sem commit/push.
+[DT atual, payload e bloqueios para BusyBox](reports/2026-12-04-current-dtb-and-busybox-readiness.md).
+
+**Validação de rotas allocator stock:** pedido trim4 28 MiB exige buddy ordem
+13, mas MAX_ORDER=11 só aceita até 4 MiB; alloc_pages_exact não contorna isso.
+alloc_contig_pages existe na fonte, não está exportado. DMA-direct reutiliza
+CMA/buddy; IOVA/VA não demonstra PA contígua. ACR exportado concede range em
+retorno zero, mas wrapper de seleção não-CMA e lifetime precisam de projeto/
+revisão, ainda não implementado. Nenhum novo allocator validado no Quest ou
+destino adquirido. 97 grupos host aprovados, zero falhas/skips; zero comandos
+Quest, alocação, desligamento ou commit/push nesta revisão.
+[Limites e próximo projeto de aquisição](reports/2026-12-04-allocator-route-validation.md).
+
+**Core allocator buddy adjacente:** implementado núcleo C experimental de
+até sete concessões próprias de 4 MiB, sem retry; aceita somente união física
+contígua de 28 MiB. Handles originais preservados/liberados com ordem 10;
+incerteza congela/self-ref retida. Testes dos corpos C com UBSan e 5.040
+permutações, perfis/erros/overflow; compile-only ARM64 com proteções em O/M
+novos e 2.336 arquivos originais preservados. Não existe .ko/runner nem
+concessão no Quest; política CMA não substituída. Próximo gate: wrapper de
+ensaio/testes/ELF antes de qualquer deployment.
+98 grupos host, zero falhas/skips; nenhum comando Quest, shutdown ou commit/push.
+[Core buddy adjacente e limites](reports/2026-12-04-buddy-imagefit-core.md).
+
+**2026-12-08 — ensaio buddy preparado, não executado:** wrapper one-shot
+e runner separados, .ko ARM64 protegido com 20 imports stock conferidos e
+registro de ownership 144 bytes em .bss. Somente init chama o core; report/
+exit não alocam ou repetem release. Runner exige artefato/DT exatos e guarda
+consumível, congela em qualquer erro/timeout/residual. 101 grupos aprovados,
+zero falhas/skips, três novos (wrapper C/UBSan, fake runner, ELF negativo).
+Transação proposta: até sete blocos de 4 MiB, release imediato, sem payload/
+staging/handoff; aguarda consentimento específico antes de root/transfer/load.
+Nenhum comando Quest, destino retido, alteração de proteções ou commit/push.
+[Build, testes e escopo proposto](reports/2026-12-08-buddy-imagefit-trial-preparation.md).
+
+**2026-12-08 — preflight buddy 01 autorizado e encerrado:** enumeração/root/
+release/config passaram; DT bruto diverge, em boot diferente da captura anterior.
+Seis completions conhecidos, zero transferência/inserção/alocação; nenhum
+comando posterior ou checkpoint final. Guard consumido e âncora preservada.
+26 DTBs locais (21 hashes) examinados sem localizar o blob atual. Não atribuir
+a diferença a RPC sem comparação nem chamar o resultado de recusa do allocator.
+Próximo escopo possível é captura DT read-only até 1 MiB; não executada.
+101 grupos mantidos, sem módulo carregado, shutdown ou commit/push.
+[Parada no DT antes da transferência](reports/2026-12-08-buddy-imagefit-preflight-dtb-mismatch.md).
+
+**Capturas DT 02/03 interrompidas:** usuário informou reinício por bateria e
+continuidade do escopo; 02 falhou no transporte. Após pedido explícito de restart
+com ADB visível, 03 também falhou: status 255, prefixo 389.120/698.964 bytes,
+sem frame. 02 preservou 81.920 bytes, sem status numérico. Dois completions
+conhecidos por captura, nenhum comando após cada parada, módulo ou alocação.
+Novo coletor de blocos 16 KiB/base64 implementado/testado **somente offline**;
+kernfs exige leituras de 4 KiB, quatro por chunk. 102 grupos aprovados, zero
+falhas/skips. Retomada precisa de escopo de recuperação, sem apagar o estado
+inconclusivo; não houve nova âncora, reset, shutdown ou commit/push.
+[Transporte interrompido e coletor preparado](reports/2026-12-08-dtb-transfer-interrupted.md).
+
+**Captura 04 íntegra e intento buddy 02 preparado:** 698.964 bytes, 43 blocos,
+47 completions e hash final/boot checkpoints coincidentes. A comparação
+offline encontrou apenas a capability RPC `reg` e seu unit-address; RAM/CMA,
+reservas e consumidores idênticos. Novo runner fixa o SHA bruto exato mantendo
+módulo/política original. Proveniência do ELF revalidada, 103 grupos host sem
+falha. Guard 02 não consumido; sem inserção, alocação ou BusyBox no Quest.
+[Revisão da captura e do intento](reports/2026-12-08-buddy-intent02-dtb-review.md).
+
+**Resultado do intento buddy 02:** sete concessões de 4 MiB ocorreram, mas
+não eram adjacentes; o core devolveu seus blocos, sem handles/self-reference
+retidos. Foram conhecidos 22 completions; módulo ausente e cleanup dos
+temporários próprios confirmados. Guard 02 consumido; sem nova tentativa,
+destino Image retido ou boot BusyBox. [Resultado do ensaio](reports/2026-12-08-buddy-intent02-result.md).
+
+## Histórico preservado
 
 **Atualização de 2026-11-19:** 69 grupos host aprovados, zero falhas/ignorados.
 Validador offline de Image/initrd/DT em três alocações fornecidas implementado,
@@ -174,6 +630,135 @@ symvers, hipótese apenas de seção pré-shutdown delimitada. Não manter lock
 através de shutdown; envelope G, operação/erratas, contexto e ordem de locks
 seguem pendentes. B0 PENDING, sem candidato/build/Quest.
 [Envelope e pré-shutdown](reports/2026-11-25-cache-leaf-preshutdown-envelope-review.md).
+
+Modelo host separado de envelope implementado: containment por G distinto do
+passo S, domínio declarado limitado e overflow/zero/bordas. 4.185 casos
+enumerados e 2.000 aleatórios; suíte completa com 70 grupos, zero falhas/skips.
+Sem adoção do draft v2, mudança nos verificadores ELF/imports, candidato,
+build, Quest ou novo push. G real/erratas/contexto continuam PENDING.
+[Modelo de envelope](reports/2026-11-25-cache-effect-envelope-host.md).
+
+Revisão de evidência de G: fonte cacheinfo aceita propriedades de linha ausentes;
+getter per-CPU ausente do symvers e info_list liberada no hotplug. DT histórico
+lido offline tem topologia mas zero propriedades line/block-size procuradas.
+CWG fallback/consulta KVM de CCSIDR não fecham envelope. B0 bloqueado por
+fundamento arquitetural/plataforma; sem helper/build/Quest ou push novo.
+[Cacheinfo e evidência de geometria](reports/2026-11-25-cacheinfo-geometry-evidence-review.md).
+
+Consulta oficial web autorizada: Linux 5.10 documenta garantia de alinhamento
+DMA e bordas por página; implementação local dma_get_cache_alignment retorna
+ARCH_DMA_MINALIGN, não medição. É hipótese condicional útil, não G comprovado
+para leaf manual/pós-shutdown. URLs Arm tentadas retornaram 403, sem texto
+normativo verificado. B0 PENDING, sem candidato/build/Quest ou push.
+[Contrato DMA oficial](reports/2026-11-25-cache-dma-contract-official-review.md).
+
+Revisão source-only do dispatcher DMA: sync pode dispensar manutenção,
+traduzir IOVA ou copiar via SWIOTLB; wrapper Qualcomm depende de device/probe
+interno. Substituição universal do leaf por sync_single rejeitada por contrato,
+sem declarar API DMA defeituosa. Próximo estudo host: envelope por páginas
+separado do passo S. B0 PENDING; sem candidato/build/Quest ou push.
+[DMA sync não é flush genérico](reports/2026-11-25-dma-sync-not-generic-flush-review.md).
+
+Modelo host de envelope por páginas implementado em perfil separado: extensão
+inteira alinhada, passo S e página P distintos, containment e overflow.
+525 casos enumerados e 2.000 aleatórios; 71 grupos aprovados, zero falhas/skips.
+Não mede P/cache, não valida contrato DMA do leaf, não adota ABI v2.
+Próximo gate host: vincular hipótese aos recursos/config declarados de staging,
+sem confundir página com buffer de streaming. B0 PENDING; sem build/Quest/push.
+[Envelope por páginas](reports/2026-11-25-cache-page-envelope-host.md).
+
+Binding host de config/staging/páginas implementado: seletores ARM64+shift
+explícitos, seis recursos e cada PoC claim conferidos. Caso trim3 com página
+4 KiB/buffer 64 KiB passa aritmética; trace completo com buffer 4 KiB segue
+recusado pelo limite de eventos. 72 grupos, zero falhas/skips.
+Coordenadas são PA labels sintéticos, não mappings VA; sem adoção de ABI,
+candidato/build/Quest ou push. Próximo gate: obrigações de mapping/aliases.
+[Binding de páginas e staging](reports/2026-11-25-staging-page-binding-host.md).
+
+Obrigações de mapping/aliases M01–M10 especificadas a partir da fonte local:
+conversão não instala/retém mapping, vmap não prova PA contígua, memremap(WB)
+pode reutilizar direct map, atributos/config não são PTEs atuais. Sem novo
+verificador de mapping real, candidato/build/Quest ou push; B0 PENDING.
+Próximo modelo host possível: projeções VA/PA explicitamente condicionais.
+[Obrigações de mapping e aliases](reports/2026-11-25-mapping-alias-obligations.md).
+
+Modelo estático host de projeção VA/PA implementado: envelope completo, até
+64 segmentos, buracos/PA incompatível/overlap VA e atributos/W^X declarados.
+2.000 pedidos sintéticos; 73 grupos, zero falhas/skips. Não lê PTEs, não prova
+canonicalidade, alias inventory ou lifetime, nem se liga ainda aos eventos de
+staging. Global PENDING/REJECT; B0 pendente, sem build/Quest/push.
+[Projeção VA/PA host](reports/2026-11-25-mapping-projection-host.md).
+
+Binding de projeções/staging implementado (2026-11-26): seis views, snapshot
+declarado único, escritas derivadas/PoC nos mesmos índices, RW do writer e
+colisões VA inter-recursos. 74 grupos, zero falhas/skips. Substituição coerente
+dos VAs continua sem prova de mapping/continuidade. Sem candidato/build/Quest
+ou push; próximo gate documental: invalidação temporal de evidência.
+[Views estáticas e staging](reports/2026-11-26-staging-mapping-binding-host.md).
+
+Contrato documental de invalidação temporal especificado: stale/unknown/context
+review são estados da evidência, não garantias de hardware. Fonte pageattr/vmap
+mostra efeitos em aliases, TLB lazy e ausência de rollback geral de PTEs.
+Mudança/erro incerto não é continuidade por default; nenhum mecanismo de
+retomada foi criado. Próxima camada host possível: estados de revisão e negativos.
+B0 PENDING; sem grupo novo, build/Quest ou push.
+[Invalidação temporal](reports/2026-11-26-mapping-temporal-invalidation-contract.md).
+
+Modelo host de estados temporais implementado: invalidação por recurso/faixa,
+contexto exigido no shutdown e freeze global após incerteza. Sem restore,
+rebaseline ou consultas/cleanup após terminal. 2.000 casos de interseção;
+75 grupos, zero falhas/skips. Estados de revisão não são hardware observado;
+binding temporal/staging ainda pendente. B0 PENDING, sem build/Quest/push.
+[Modelo temporal host](reports/2026-11-26-mapping-temporal-review-host.md).
+
+Binding temporal/staging implementado: usos e fronteiras derivados dos índices
+originais, notas opcionais só de invalidação. O cenário estático completo é
+REJECT temporalmente por uso pós-fronteiras sem ponte de contexto demonstrada;
+isso não afirma mappings destruídos ou boot impossível. 76 grupos aprovados,
+zero falhas/skips. Nenhuma API de ponte/retomada ou bool de aprovação.
+B0 PENDING; próximo gate: obrigações da ponte entre escrita/shutdown/manutenção,
+separando revisão host de evidência real autorizada. Sem build/Quest/push.
+[Binding temporal e lacuna de contexto](reports/2026-11-26-staging-temporal-binding-host.md).
+
+Ponte de contexto CB01–CB10 especificada: fonte kexec mantém uma janela VA
+após shutdown de CPUs e antes de MMU-off, mas KEXEC está desabilitado na config
+stock preparada. Não transplantar cpu_soft_restart/__nocfi. Loader legado tem
+reescrita opcional de code_page pós-shutdown; timeline host não é transcrição
+desse modo. Recursos/mappings/isolamento reais continuam ausentes; B0 PENDING.
+Sem grupo novo, build/Quest ou push.
+[Obrigações da ponte de contexto](reports/2026-11-26-cache-context-bridge-obligations.md).
+
+Lifetime até último VA revisado: init_layout é liberado após init; core refcount,
+stack da task e SCS têm contratos distintos. Tabelas privadas pgd/pud não
+comprovam retenção das tabelas do kernel antigo. ELF histórico confirma algumas
+seções, não build/execução; ausência do nome qkx_execute não prova ausência do
+caminho após LTO. LV01–LV08 definidos; B0 PENDING, sem grupo novo/build/Quest/push.
+[Dependências de último acesso VA](reports/2026-11-26-last-va-dependency-lifetime-review.md).
+
+Modelo host separa dependências retidas de recursos publicados: DAG limitado,
+seis vínculos exatos, papéis core/provider/task/stack/SCS/active-tables/control
+distintos. Ciclos, faltas, publicação indevida e init pós-retorno recusados.
+77 grupos, zero falhas/skips. Contagens de labels não são páginas/bytes reais;
+inventory/lifetime/refs/context bridge continuam não verificados. B0 PENDING,
+sem candidato/build/Quest/push. Próximo gate: último uso/invalidação no grafo.
+[Retenção e publicação host](reports/2026-11-26-dependency-retention-host.md).
+
+Modelo host de último uso/invalidação de dependências implementado: perda
+propaga a consumidores transitivos; marcador final impede uso posterior, sem
+autorizar liberação. Init-return/fases/unknown terminal testados, 169 pares
+vítima/consumidor. 78 grupos, zero falhas/skips. Contexto não avaliado nessa
+camada; rejeição pós-shutdown anterior permanece independente. B0 PENDING,
+sem refs reais/candidato/build/Quest/push.
+[Lifetime de dependências host](reports/2026-11-26-dependency-lifetime-host.md).
+
+Binding de dependências/staging implementado: requisitos conservadores por
+índice de escrita/PoC, final-clean e entrada, sem descobrir acessos reais ou
+inferir último uso. Vida útil declarada coerente continua PENDING e não apaga
+REJECT da camada de contexto; resultado composto REJECT no full trace.
+79 grupos, zero falhas/skips. Próximo gate: consolidar evidência/lacunas por
+obrigação, separando revisão offline de recursos reais autorizados.
+B0 PENDING; sem refs/candidato/build/Quest/push.
+[Dependências e origens de staging](reports/2026-11-26-staging-dependency-binding-host.md).
 
 Atualização de build: novo candidato QMP compilado com sucesso, com provedores
 AOSS/QMP embutidos; verificador de artefatos e layout aprovados. Image SHA-256

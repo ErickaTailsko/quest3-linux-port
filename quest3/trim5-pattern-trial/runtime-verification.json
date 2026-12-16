@@ -1,0 +1,38 @@
+{
+  "status": "completed",
+  "known_completions": 22,
+  "verified_remote_frames": 21,
+  "boot_checkpoints_equal": true,
+  "guard_consumed": true,
+  "module_sha256": "5de0435cca687a1ad085f95e427c06a5f53b44ab2928dbd4528a76fc7867db13",
+  "geometry_mib": [
+    24,
+    2,
+    2
+  ],
+  "bytes_per_pass": 25546752,
+  "report": {
+    "outcome": "pair-observed",
+    "identity": true,
+    "error": 0,
+    "pattern_ok": true,
+    "phase": 4,
+    "peak": 3,
+    "held": 0,
+    "pinned": false,
+    "elapsed_ns": 34262399,
+    "written": 6237,
+    "verified": 6237,
+    "cleared": 6237,
+    "zeros": 6237,
+    "cleanup_safe": true,
+    "payload_staged": false,
+    "dma_safety_proven": false,
+    "boot_ready": false
+  },
+  "module_absence_confirmed": true,
+  "temporary_cleanup_confirmed": true,
+  "destination_retained": false,
+  "cache_publication_proven": false,
+  "boot_on_quest": false
+}

@@ -1,5 +1,12 @@
 # Preparar publicação no GitHub
 
+## Atualização de fontes e resultados — 2026-12-16
+
+Inclui configurações trim4 e trim5, fontes, testes, análises e cinco resumos
+`runtime-verification.json` dos ensaios trim5. Os 123 grupos aprovados foram
+executados no workspace local. Os módulos que incorporam o DT, as capturas,
+os registros de autorização e os logs brutos permanecem privados.
+
 ## Publicação de fontes — 2026-11-25
 
 Destino público confirmado pelo usuário:

@@ -5,6 +5,17 @@ Fontes, ferramentas, binários, diagnósticos e registro técnico do trabalho co
 quest-kexec como referências.
 
 **Estado atual: o kernel alternativo ainda não foi iniciado no Quest 3.**
+
+O trim5 iniciou o BusyBox em QEMU. No Quest 3, o kernel original concedeu
+28 MiB para a Image, o initramfs e o Device Tree. Duas verificações SHA-256
+dos 25.546.752 bytes preparados passaram com uma pausa de 102,75 ms.
+O módulo zerou os destinos, confirmou os zeros e devolveu os três blocos.
+Veja os resultados de [carregamento](quest3/trim5-stage-trial/README.md)
+e [retenção temporária](quest3/trim5-retain-trial/README.md).
+
+A publicação dos dados até o ponto de coerência, a exclusão de DMA e a
+retenção durante a troca de kernel ainda precisam de validação.
+
 Esta publicação contém fontes e documentação selecionadas, não o workspace
 completo. Capturas brutas, binários e evidências privadas não são enviados;
 parte dos testes depende de inputs locais. Veja [escopo](docs/COMPLETENESS.md)

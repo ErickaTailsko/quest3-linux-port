@@ -1,5 +1,17 @@
 # Experimental USB-only target reduction, pass 1
 
+## Pass 4 completed (size optimization only)
+
+Trim4 changes only the compiler optimization choice from `-O2` to `-Os`;
+all other normalized settings match trim3. Separate Image build passed checks:
+effective image_size is **26.75 MiB**, down 4.5 MiB. The existing rounded Image
+request becomes **28 MiB**. No CMA availability or ownership is implied. Use the strict
+`tools/verify-usb-trim4.py` after completion, not merely the baseline checks.
+See [preparation and build records](../../docs/reports/2026-11-30-usb-trim4-preparation.md).
+See [measured result and next gate](../../docs/reports/2026-11-30-usb-trim4-result.md).
+Current private DT target and existing BusyBox/initramfs were checked offline.
+No new device operation, payload, boot, commit or push.
+
 ## Pass 3 completed
 
 trim3.fragment removes embedded BTF, all-section data symbol names and KUnit.
