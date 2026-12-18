@@ -3,7 +3,7 @@
 Legenda: `[x]` concluído no escopo indicado; `[ ]` pendente. Compilação,
 simulação, teste em hardware e validação de boot são evidências diferentes.
 
-## Progresso global — atualização de 2026-12-16
+## Progresso global — atualização de 2026-12-18
 
 **Estimativa: ~40% do objetivo final (faixa subjetiva de 35–45%).** Não é
 medição formal, proporção de caixas marcadas, estimativa de tempo restante ou
@@ -11,17 +11,34 @@ indicação de prontidão para boot. A parte restante concentra os maiores risco
 
 - Preparação offline avançada: candidatos kernel/initramfs/DT, ferramentas,
   revisão de fontes/ABI e modelos de layout, fases e cobertura preservados.
-- Última suíte: **123 grupos host aprovados, zero falhas/ignorados**. Isso não
+- Última suíte: **135 grupos host aprovados, zero falhas/ignorados**. Isso não
   comprova posse de RAM, lifetime, publicação física de cache ou handoff no alvo.
-- Ensaio real de **2 MiB CMA adquiridos e devolvidos** concluído; nenhum destino
-  de payload retido, staging direto implementado ou boot alternativo demonstrado.
-  Loader preservado; controlador antigo e monitor operacional bloqueados.
+- Trim5 no Quest: **24 + 2 + 2 MiB** concedidos simultaneamente. Cópia,
+  releitura e retenção temporária verificadas; blocos zerados e devolvidos.
+  Nenhum destino ficou reservado. Boot nativo ainda pendente.
 - Trim4 medido: Image **26,75 MiB**, pedido de **28 MiB** no perfil vigente;
   somente -O2→-Os, sem cortes de recursos/proteções. Ensaio anterior de 31,25 MiB
   retornou NULL; ensaio separado de **28 MiB também NULL**, cleanup confirmado.
-  Capacidade para Image não demonstrada; nenhum destino retido.
+  Capacidade para a Image trim4 não demonstrada; nenhum destino retido.
 
 ### Prioridades restantes
+
+- [x] Correlacionar os 47 membros IOMMU, o UDC e os 67 canais DMA com os
+  nós dos dois DTs. Mapeamentos ativos e exclusão de DMA continuam pendentes.
+
+- [x] Comparar as políticas QSMMUv500 dos clientes nos dois DTs e conferir
+  o tipo padrão do USB observado, sem inferir mapeamentos ativos.
+
+- [x] Consultar os tipos padrão dos 45 grupos IOMMU, o vínculo do UDC e
+  o indicador de software Gunyah no Quest. Atividade DMA e temporizador
+  físico continuam sem medição direta.
+
+- [x] Conferir topologia de CPU, caches e PSCI; iniciar trim5 com seis CPUs
+  em QEMU via HVC e SMC, recuperando o console anterior.
+- [x] Reproduzir falha de PTY BSD no BusyBox original e validar a variante
+  Unix98 de 27 applets. [Evidência](docs/reports/2026-12-18-trim5-smp-pty.md).
+- [ ] Reavaliar o pacote Unix98 de 142 páginas antes de qualquer uso físico.
+  Não reutilizar o layout de 146 páginas ou autorizações anteriores.
 
 - [x] Trim5: 23,125 MiB efetivos; pedido de 24 MiB. BusyBox atingido em
   QEMU com os dois initramfs. `docs/reports/2026-12-16-trim5-sizing.md`.
@@ -51,6 +68,19 @@ indicação de prontidão para boot. A parte restante concentra os maiores risco
   e amostras informativas de DminLine. `quest3/trim5-retain-trial/README.md`.
 - [x] Verificar a retenção temporária no Quest: 102,75 ms de pausa, duas
   releituras íntegras. `quest3/trim5-retain-trial/runtime-verification.json`.
+- [x] Conferir no host os limites das três extensões do trim5 sob seis hipóteses
+  de linhas alinhadas. `quest3/layout-review/trim5_cache_bounds.py`.
+- [x] Conferir os atributos previstos pelos headers ARM64 com controle negativo
+  em Full LTO. `docs/reports/2026-12-16-trim5-map-contract.md`.
+- [x] Testar amostragem EL0 de DminLine, CWG e HWCAP2_MTE em dois perfis
+  QEMU. `docs/reports/2026-12-16-trim5-cache-el0.md`.
+- [x] Medir no Quest em EL0: DminLine e CWG de 64 bytes, HWCAP2_MTE=0.
+- [x] Comparar o anúncio de MTE pelo trim5 com a amostra EL0 em duas VMs
+  e conferir os registros ramoops com `quest3/usb-trim/compare-el0.py`.
+- [x] Recuperar o console anterior via pstore no BusyBox entre dois boots
+  QEMU com a mesma RAM virtual e validar o SHA-256 contra a leitura do host.
+- [x] Verificar em QEMU a recuperação da cauda de console circular e, em
+  ensaio separado, a divisão de 576 KiB descrita no DT06 e no DT preparado.
 - [ ] Revisar a retenção, os mapeamentos e a exclusão de escritores no alvo
   antes de qualquer ensaio de escrita.
 
@@ -364,6 +394,49 @@ Nenhum item pendente acima foi autorizado ou executado por esta atualização.
 - [x] BusyBox 1.36.1 estático ARM64, fontes/config e licenças preservadas.
 - [x] Initramfs CPIO verificável; `/init` sem montagens de discos.
 - [x] Fluxo USB ECM: alvo `10.42.0.2/24`, host `10.42.0.1/24`.
+- [x] Preparar teste isolado de console PL011 e ECM com `dummy_hcd` e dois
+  namespaces de rede. [Procedimento](quest3/virt-ecm/README.md).
+- [x] Capturar pelo PL011 virtual o pânico da VM 01 antes de `/init`.
+  Validar separadamente o transporte serial de blocos sintéticos até 1 MiB.
+- [x] Confirmar na VM 03 o boot BusyBox, o ECM virtual em high-speed e a
+  transferência de 15.113 bytes de log com SHA-256 conferido no host.
+- [x] Conferir na VM as vistas RW/RO das 6.237 páginas sintéticas e detectar
+  três caudas incorretas mesmo com transporte ECM íntegro.
+- [x] Comparar MTE off/on na VM: HWCAP2, `mprotect`, flags de seis VMAs e
+  hashes das três áreas confirmados nos logs recebidos pelo ECM emulado.
+- [x] Observar quatro execuções A/B/A/B após atualização do mesmo inode
+  tmpfs entre CPUs virtuais. Sem comprovação de publicação física.
+- [x] Confirmar 18 hashes de seis leitores em QEMU e detectar a perda de
+  oito linhas do printk antes do transporte. Comparar as declarações de
+  CPU, ramoops e DMA no DT06 e no modelo preparado.
+- [x] Conferir metadados do Quest sem root: seis CPUs, topologia de cache,
+  memória, IOMMU, UDC, watchdog e pstore. [Registro](docs/reports/2026-12-17-readonly-overview.md).
+- [x] Comparar 182 referências DT06/modelo e a reserva CMA padrão de 32 MiB.
+  Disponibilidade contígua e atividade de DMA permanecem indeterminadas.
+- [x] Revisar a cobertura inicial de watchdog e USB do trim5 e reunir os
+  resultados das seis frentes. [Relatório](docs/reports/2026-12-17-trim5-peripherals.md).
+- [x] Confirmar o vínculo `dwc3`/`platform` do UDC no Android sem root.
+  Identidade do watchdog, estado e velocidades USB continuam indeterminados.
+- [x] Distinguir registro genérico e Qualcomm; observar em dois boots QEMU
+  do trim5 uma entrada virtual mesmo sem os três módulos Qualcomm.
+- [x] Compilar os três módulos de watchdog para trim5 em cópia isolada e
+  conferir 99 registros de versão/fornecedor. Sem carregamento no aparelho.
+- [x] Conferir empacotamento e leitura dos arquivos do núcleo Qualcomm e
+  Gunyah em dois boots virtuais, sem teste de ativação dos drivers.
+- [x] Verificar tamanho exato, SHA-256 bruto e páginas preenchidas do arquivo
+  de diagnóstico na VM ECM; rejeitar truncamento de um byte zero.
+- [x] Verificar vínculo histórico Gunyah no Android e índice `depmod` do
+  trim5 com controle negativo de núcleo ausente. Estado atual não medido.
+- [x] Validar `modinfo` e `lsmod` no BusyBox de diagnóstico em dois boots
+  QEMU e reproduzir o pacote de 775.010 bytes. Carregamento não testado.
+- [x] Conferir o perfil de 190 páginas com seis leitores e rejeitar troca
+  pelo perfil anterior. Verificar `simple-bus` e GICv3 declarados para Gunyah.
+- [x] Medir avanço dos seis leitores durante a janela de tráfego ECM virtual
+  de 64 KiB. A exclusão de DMA físico continua pendente.
+- [x] Comparar os vínculos cliente–controlador–IOMMU e as reservas com
+  vários consumidores no DT06 e no modelo preparado.
+- [x] Conferir a origem de `dma-coherent` nos dois DTs e a seleção padrão
+  do dispositivo DMA pelo DWC3. Coerência física não medida.
 - [x] Kernel candidato com 33 provedores/imports relevantes embutidos.
 - [x] DTB USB2 peripheral/high-speed: sete alterações semânticas permitidas.
 - [x] Preservar ambos os PHYs e as reservas de memória.
@@ -406,6 +479,28 @@ Nenhum item pendente acima foi autorizado ou executado por esta atualização.
 - [ ] Isolar retenção WARM: o último resultado é **inconclusivo** por esses
   reinícios intermediários; não prova falha nem sucesso exclusivo do WARM.
 - [ ] Obter captura anterior às tentativas de root ou transporte externo.
+- [x] Preparar a consulta após desconexão e mudança confirmada de boot.
+  `quest3/pstore-capture/next_boot.py` validado com transporte simulado.
+- [x] Executar no Quest sem root aos 9,47 s do novo boot. Pstore montado,
+  console não confirmado; precedência aos consumidores não demonstrada.
+- [x] Verificar o caminho do console no mesmo boot aos 117,94 s: arquivo
+  não encontrado. Horários de início de adbd e panicreporter indeterminados.
+- [x] Separar consulta ao caminho, abertura e listagem no protocolo 02.
+  Testes locais com remoção simulada e três consoles QEMU.
+- [x] Conferir no mesmo boot do Quest a classificação de `stat` e `ls` e
+  a transferência sintética. Leitura real de um console presente pendente.
+- [x] Auditar timeout local da tentativa 02 e confirmar mudança de boot por
+  consulta separada. A coleta antecipada 02 não chegou a iniciar.
+- [x] Preparar protocolo 03 com esperas separadas e conferir atraso simulado
+  de 138 s, timeouts, referência desatualizada e reconexão no mesmo boot.
+- [x] Auditar a tentativa 04: consulta no novo boot aos 9,80 s, caminho
+  não encontrado e listagem negada. Retenção física continua inconclusiva.
+- [x] Preparar e testar no host a leitura única do console anterior via shell,
+  com transporte simulado. `quest3/pstore-capture/early_console.py`.
+- [x] Executar a consulta sem root no Quest após boot completo: resposta
+  confirmada, console não confirmado, sem transferência de conteúdo.
+- [x] Confirmar montagem e listagem do pstore pelo shell sem root no boot
+  corrente. Leitura de registros anteriores ainda não confirmada.
 - [ ] Validar registro dos callbacks finais antes de ensaios de transição.
 
 ## Publicação e continuidade

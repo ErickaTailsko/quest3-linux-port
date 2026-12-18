@@ -1,5 +1,14 @@
 # Preparar publicação no GitHub
 
+## Atualização de fontes e resultados — 2026-12-18
+
+Inclui os relatórios de CPU, cache, IOMMU, DMA e watchdog, as fontes dos
+testes em QEMU, a variante de build BusyBox Unix98 e os coletores com
+testes sintéticos. Os 135 grupos da suíte foram aprovados no workspace
+local. O clone público não contém as capturas usadas nas comparações,
+os identificadores do aparelho, as autorizações, os DTs, os módulos
+compilados nem os pacotes de initramfs experimentais.
+
 ## Atualização de fontes e resultados — 2026-12-16
 
 Inclui configurações trim4 e trim5, fontes, testes, análises e cinco resumos

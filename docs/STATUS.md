@@ -1,5 +1,193 @@
 # Estado consolidado
 
+**18/12 — controlador BAM:** os 31 canais sem grupo visível correspondem
+ao BAM configurado para controle remoto. O DT descreve duas regiões
+adjacentes de 4 KiB para BAM e SLIMbus. O contador `in_use` mede clientes
+e não comprova transferências em curso. [Análise](reports/2026-12-17-readonly-overview.md).
+
+**18/12 — membros IOMMU:** 47 membros em 45 grupos, com todos os vínculos
+de retorno conferidos. DWC3 sozinho no seu grupo; 67 canais associados a
+três controladores, um sem vínculo de grupo visível.
+[Coleta e limites](reports/2026-12-17-readonly-overview.md).
+
+**18/12 — revisão QSMMU:** política `atomic` do DWC3 compatível com o
+domínio padrão `DMA` observado. Os 55 clientes diretos no DT não permitem
+inferir a composição dos 45 grupos físicos.
+[Análise](reports/2026-12-17-readonly-overview.md).
+
+**18/12 — coleta privilegiada concluída:** 45 domínios padrão legíveis
+(36 `DMA`, 5 `identity`, 4 `unmanaged`), USB `DMA` e driver Gunyah
+habilitado. [Resultados e limites](reports/2026-12-17-readonly-overview.md).
+
+**18/12 — preparação offline:** coletor de domínios padrão e indicador
+Gunyah testado em 29 cenários sintéticos, com shell ADB privilegiado
+direto ou `su -c` existente, sem troca automática entre os modos.
+[Escopo](../quest3/device-tools/README.md).
+
+**18/12 — Quest:** consulta ADB sem root confirmou `gh-watchdog` no
+dispositivo Gunyah e `dwc3` no UDC. Atividade do temporizador e retenção
+de logs continuam sem comprovação. [Coleta](reports/2026-12-17-readonly-overview.md).
+
+**18/12 — terminal:** falha do alocador PTY do BusyBox original reproduzida
+no trim5. A variante Unix98 passou em dois boots com seis CPUs virtuais e
+PSCI via SMC. Pacote de 142 páginas separado, ainda sem ensaio físico.
+[Relatório](reports/2026-12-18-trim5-smp-pty.md).
+
+**18/12 — coerência DMA:** o DWC3 declara `dma-coherent` nos dois DTs e
+o caminho padrão seleciona o próprio dispositivo. Publicação da Image
+continua pendente. [Revisão](reports/2026-12-17-readonly-overview.md).
+
+**18/12 — DMA:** 14 das 16 referências habilitadas chegam a controladores
+que declaram o mesmo provedor IOMMU que o USB. Mapeamentos ativos e tráfego
+físico continuam desconhecidos. [Análise](reports/2026-12-17-readonly-overview.md).
+
+**18/12 — ECM virtual:** os seis leitores avançaram na leitura da Image
+sintética na janela de uma transferência de 64 KiB verificada pelo receptor.
+Os 18 hashes passaram. [Método e limites](../quest3/virt-ecm/README.md).
+
+**18/12 — perfil de inspeção:** 190 páginas verificadas em QEMU com seis
+leitores e 18 hashes. Comparados barramento e controlador de interrupção
+do watchdog Gunyah nos dois DTs. [Ensaio](../quest3/virt-ecm/README.md)
+e [limites físicos](reports/2026-12-17-trim5-peripherals.md).
+
+**BusyBox de inspeção:** `modinfo` e `lsmod` validados em dois boots trim5
+no QEMU com arquivos de diagnóstico. Nenhum driver Qualcomm carregado.
+[Resultado e limites](reports/2026-12-17-trim5-peripherals.md).
+
+**18/12 — watchdog:** vínculo Android com `gh-watchdog` confirmado em
+arquivo de 16/11. No trim5, `depmod` confirmou a dependência do núcleo
+Qualcomm. A atividade atual do temporizador permanece desconhecida.
+[Revisão](reports/2026-12-17-trim5-peripherals.md).
+
+**Layout do diagnóstico:** teste com seis leitores em QEMU confirmou o
+arquivo compactado de 785.433 bytes e o preenchimento de 999 bytes. Controle
+de truncamento validado. [Limites e dependências](reports/2026-12-17-trim5-peripherals.md).
+
+**Trim5 em QEMU:** pacote de diagnóstico com dois arquivos de watchdog
+como dados, 192 páginas compactadas e quatro hashes confirmados em dois
+boots. Sem carregamento de módulos. [Ensaio](reports/2026-12-17-trim5-peripherals.md).
+
+**Watchdog trim5:** três módulos compilados isoladamente, 99 registros de
+versão conferidos. O DT06 e o modelo têm um nó Gunyah e nenhum do modelo
+SoC. A auditoria estática não mede atividade no Quest.
+[Auditoria estática](reports/2026-12-17-trim5-peripherals.md).
+
+**Controle trim5 em QEMU:** uma entrada virtual de watchdog em dois boots
+sem os módulos Qualcomm. A contagem no Android não identifica o supervisor.
+Console anterior de 13.198 bytes verificado na VM.
+[Análise](reports/2026-12-17-trim5-peripherals.md).
+
+**Consulta de periféricos no Quest:** UDC associado a `dwc3` no barramento
+`platform`. Leitura do estado e velocidades negada. Watchdog não identificado.
+[Resultado](reports/2026-12-17-trim5-peripherals.md).
+
+**Watchdog e USB físico:** o driver Gunyah está configurado como módulo
+e ausente do conjunto inicial examinado. Conferidas 19 referências USB.
+[Evidências e seis pendências físicas](reports/2026-12-17-trim5-peripherals.md).
+
+**Dependências DT06:** 182 referências resolvidas coincidem com o modelo
+preparado. CMA padrão declarada de 32 MiB, distinta do total de 396 MiB.
+[Contagens e limites](reports/2026-12-17-readonly-overview.md).
+
+**Quest 3 — 17/12, sem root:** seis CPUs online nas duas leituras, L3
+compartilhado, 45 entradas IOMMU visíveis e CmaFree de 1.548 KiB.
+Pstore montado, registros esperados não encontrados. [Consulta e limites](reports/2026-12-17-readonly-overview.md).
+
+**Seis CPUs virtuais:** 18 hashes confirmados via ECM depois de separar
+o relatório dos leitores do `printk`. Inventário estático do DT06 comparado
+com o modelo preparado. [Resultados](../quest3/virt-ecm/README.md).
+Continuam pendentes no Quest a recuperação persistente de logs, publicação
+de cache, atributos reais dos mapeamentos, exclusão de DMA e coordenação
+final das CPUs secundárias.
+
+**Execução entre CPUs virtuais:** quatro atualizações de um mesmo arquivo
+em tmpfs produziram as quatro respostas esperadas na CPU oposta. Validado
+o comportamento do `exec` em QEMU; publicação física permanece pendente.
+[Ensaio](../quest3/virt-ecm/README.md).
+
+**Atributos ARM64 em QEMU:** o suporte MTE anunciado, `mprotect` e as flags
+das seis VMAs coincidiram nos modos off/on; os hashes dos dados foram iguais.
+[Resultados e limites](../quest3/virt-ecm/README.md).
+
+**Memória sintética em QEMU:** 6.237 páginas conferidas por duas vistas
+compartilhadas e três hashes recebidos via ECM virtual. O controle negativo
+detectou um byte residual no fim de cada área. [Teste e limites](../quest3/virt-ecm/README.md).
+
+**QEMU ECM 03 aprovado:** BusyBox iniciou, `cdc_ether` enumerou em high-speed
+e o log de 15.113 bytes atravessou o ECM virtual entre namespaces. O host
+verificou a cópia recebida pela serial. O USB físico e a recuperação de logs
+no Quest continuam pendentes. [Resultado](../quest3/virt-ecm/README.md).
+
+**QEMU ECM 01:** o console PL011 capturou um pânico antes de `/init`
+durante a inicialização do controlador simulado. Preparado perfil virtual
+02 sem o driver específico MSM e com verificação no host do arquivo recebido.
+A ligação do kernel 02 falhou por símbolos duplicados entre dois PHY físicos.
+O perfil virtual 03 exclui esses dois PHY.
+[Experimento](../quest3/virt-ecm/README.md).
+
+**Tentativa 04 concluída:** aos 9,80 s do novo boot, `stat` não encontrou
+o console e a listagem do pstore foi negada ao shell. Nenhum log recuperado.
+[Cronologia e limites](../quest3/pstore-capture/EARLY-CONSOLE.md).
+
+**Coletor 03 preparado no host:** esperas separadas de 300 s e 180 s para
+desconexão e reconexão, com validação de boot. A seleção do dispositivo
+falhou na tentativa 03, antes do shell.
+[Protocolo](../quest3/pstore-capture/EARLY-CONSOLE.md).
+
+**Tentativa 02:** a espera por desconexão expirou antes da coleta. A consulta
+separada confirmou um novo boot aos 52,24 s de atividade. Sem leitura do
+console. [Cronologia](../quest3/pstore-capture/EARLY-CONSOLE.md).
+
+**Console 02 — verificação parcial no Quest:** no mesmo boot, `stat` não
+encontrou o console e `ls` recebeu permissão negada. Transferência sintética
+confirmada, sem leitura do console ou reinicialização.
+[Limites dos testes](../quest3/pstore-capture/EARLY-CONSOLE.md).
+
+**Mesmo boot, 117,94 s:** `stat` não encontrou o console; listagem
+indisponível. Não foi possível obter os horários de início dos serviços
+pelo shell. [Cronologia](../quest3/pstore-capture/EARLY-CONSOLE.md).
+
+**Quest 3 — consulta sem root aos 9,47 s do novo boot:** mudança de boot
+e montagem do pstore confirmadas. Console não confirmado; retenção física
+inconclusiva. [Resultado](../quest3/pstore-capture/EARLY-CONSOLE.md).
+
+**Coletor sem root executado no Quest:** consulta confirmada após o boot
+completo, sem registro de console confirmado. Leitura antecipada e retenção
+continuam pendentes. [Resultado](../quest3/pstore-capture/EARLY-CONSOLE.md).
+
+**Quest 3 — pstore sem root:** montagem e listagem confirmadas no boot atual.
+O acesso aos registros anteriores e a coleta antes dos consumidores ainda
+não foram comprovados. [Resultado](reports/2026-12-16-pstore-shell-access.md).
+
+**Pstore em QEMU:** com as dimensões do DT06, o console começou a 192 KiB
+do início da reserva virtual. O BusyBox recuperou 13.128 bytes no segundo
+boot. Em outro teste, recuperou a cauda de 4.084 bytes após a volta do anel.
+Ambos os hashes coincidiram. [Detalhes](../quest3/usb-trim/README.md).
+
+**Recuperação de logs no QEMU:** o BusyBox do segundo boot leu pelo pstore
+o console anterior (13.131 bytes, SHA-256 confirmado). A RAM foi mantida
+pelo host. Recuperação no Quest continua pendente.
+[Procedimento e controles](../quest3/usb-trim/README.md).
+
+**Trim5 em QEMU system:** duas inicializações com o mesmo initramfs
+de diagnóstico confirmaram a concordância entre o log do kernel e MTE
+anunciado ao processo. DminLine e CWG ficaram em 64 bytes nos dois casos.
+[Comparação das VMs](../quest3/usb-trim/README.md#trim5--comparação-de-mte-em-duas-vms).
+
+**Quest 3 — cache em espaço de usuário:** DminLine e CWG de 64 bytes,
+MTE não anunciado ao processo. Execução única sem root e limpeza confirmada.
+[Resultados e limites](reports/2026-12-16-trim5-cache-el0.md).
+
+**Trim5 — mapeamento linear:** o teste de compilação confirmou os atributos
+previstos pelos headers ARM64 e detectou o índice incorreto no controle
+negativo. O tipo efetivo depende também do estado de MTE/MAIR.
+[Resultados e limites](reports/2026-12-16-trim5-map-contract.md).
+
+**Trim5 — limites de cache no host.** Com passo hipotético de 64 bytes,
+arredondar só os arquivos ao passo omite 1.609.664 bytes da área preparada.
+As extensões completas cabem sob seis hipóteses de linhas alinhadas.
+[Análise e limites](reports/2026-12-16-trim5-cache-bounds.md). PoC pendente.
+
 **Quest 3 — retenção temporária confirmada:** ambas as comparações SHA-256
 passaram com pausa de 102,75 ms. DminLine sanitizado de 64 bytes nas duas
 amostras. Destinos zerados e devolvidos, módulo removido. Sem publicação de

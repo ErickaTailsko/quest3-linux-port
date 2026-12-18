@@ -1,5 +1,41 @@
 # Coleta somente de leitura
 
+## Membros IOMMU — coleta encerrada
+
+`group_members.py` registra tipos padrão e vínculos OF e de grupo em
+evidência privada. A autorização de `trim5-group-members-01` foi consumida.
+`test-group-members.py` usa transporte simulado e links sintéticos.
+Para reanalisar o registro local, executar na raiz do projeto:
+
+```sh
+python3 quest3/layout-review/trim5_group_members.py
+```
+
+O relatório agregado não estabelece exclusão de DMA ou isolamento de memória.
+
+## Domínios padrão e indicador Gunyah — preparação offline
+
+`domain_snapshot.py` exige autorização específica nova e diário anterior
+íntegro. O modo padrão `direct` exige que o shell ADB já tenha UID 0.
+O modo explícito `existing-su` usa `su -c` já disponível e autorizado
+para executar a mesma consulta fixa. Ambos verificam UID 0 antes de ler
+os atributos. A verificação de conclusão ocorre dentro do shell selecionado.
+Os modos compartilham uma única autorização por tentativa. Não há detecção
+automática, troca de modo em caso de erro ou execução pela linha de comando.
+
+Escopo: tipos padrão de até 64 grupos IOMMU, tipo pelo vínculo do UDC
+`dwc3` e indicador de software do driver `gh-watchdog`. Classifica erros
+reconhecidos como ausente ou negado; erros não reconhecidos ficam
+indisponíveis. Não comprova mapeamentos ativos ou atividade do temporizador.
+Um comando, limite local de 25 s, sem repetição. Uma falha congela o
+diário; o limite local não cancela uma operação remota.
+
+`python3 quest3/device-tools/test-domain-snapshot.py` usa exclusivamente
+arquivos sintéticos e transporte simulado. Os 29 cenários incluem ausência
+e recusa do `su`, timeout e rejeição de repetição pelo outro modo.
+
+## Coletor geral anterior
+
 Execute no computador que tem ADB e o Quest autorizado:
 
 ```sh

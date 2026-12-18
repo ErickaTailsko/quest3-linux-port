@@ -1,6 +1,9 @@
 # Quest 3 — caminho USB mínimo em modo periférico USB 2.0
 
-Implementação e testes offline concluídos; enumeração no aparelho pendente.
+**Limitação confirmada no trim5:** o BusyBox deste pacote procura PTYs BSD
+e não consegue abrir o terminal com o kernel Unix98. Ver a
+[variante separada com devpts e os testes](../../docs/reports/2026-12-18-trim5-smp-pty.md).
+Enumeração no aparelho pendente.
 Este pacote NÃO habilita o salto entre kernels. Não é imagem de flash.
 
 ## Conjunto de artefatos

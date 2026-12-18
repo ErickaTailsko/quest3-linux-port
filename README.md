@@ -4,9 +4,20 @@ Fontes, ferramentas, binários, diagnósticos e registro técnico do trabalho co
 `quest-kexec` no Quest 3 **Eureka/Anorak**, usando os projetos Quest 2 SteamOS e
 quest-kexec como referências.
 
-**Estado atual: o kernel alternativo ainda não foi iniciado no Quest 3.**
+**18/12/2026 — o trim5 inicia no QEMU. O boot nativo no Quest 3 continua pendente.**
 
-O trim5 iniciou o BusyBox em QEMU. No Quest 3, o kernel original concedeu
+| Ambiente | Resultado verificado |
+|---|---|
+| Quest 3 com Android | [47 membros em 45 grupos IOMMU](docs/reports/2026-12-17-readonly-overview.md), DWC3 sozinho no seu grupo, 67 canais DMA e driver Gunyah habilitado |
+| QEMU com a Image trim5 | [Seis CPUs, PSCI via HVC e SMC, recuperação do console anterior e correção de PTY no BusyBox](docs/reports/2026-12-18-trim5-smp-pty.md) |
+| QEMU com kernel específico para ECM | [Tráfego USB virtual de 64 KiB durante o teste de seis leitores](quest3/virt-ecm/README.md), com 18 hashes conferidos |
+
+O BusyBox original procura PTYs BSD que o trim5 não oferece. A variante
+Unix98 corrigida foi testada em VM. O terminal pelo USB físico e a retenção
+de logs entre reinicializações do Quest ainda não foram demonstrados.
+Consulte o [estado consolidado](docs/STATUS.md) e a [lista de pendências](CHECKLIST.md).
+
+No Quest 3, o kernel original concedeu
 28 MiB para a Image, o initramfs e o Device Tree. Duas verificações SHA-256
 dos 25.546.752 bytes preparados passaram com uma pausa de 102,75 ms.
 O módulo zerou os destinos, confirmou os zeros e devolveu os três blocos.
